@@ -10,15 +10,20 @@ Once you have logged in with ssh, enter the commands one-by-one into your termin
 
 ```bash
 sudo su
-    # Makes you an admin user
+# Now you are the admin user
 
-cd ~ 
+cd ~
 
-curl -sSL https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/main/Installer/install.sh | bash
-    # Installs all of the required software
+# Fetch the latest release tag from GitHub
+LATEST_TAG=$(curl -s https://api.github.com/repos/frc3322/EagleEye-Object-Detection/releases/latest | \
+             grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+echo "Using release tag: $LATEST_TAG"
 
-# IF you are using a Google Coral TPU, run this installer:
-curl -sSL https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/main/Installer/coral_install.sh | bash
+# Download and run the installation script from the latest release
+curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/${LATEST_TAG}/Installer/install.sh" | bash
+
+# If you are using a Google Coral TPU, run this installer:
+curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/${LATEST_TAG}/Installer/coral_install.sh" | bash
 ```
 
 ---
@@ -54,8 +59,14 @@ systemctl status EagleEye.service
 It is recommended to use a Google Coral TPU for faster inference times. If you did not install the Coral TPU support earlier, run the following command:
 
 ```bash
+# Fetch the latest release tag from GitHub
+LATEST_TAG=$(curl -s https://api.github.com/repos/frc3322/EagleEye-Object-Detection/releases/latest | \
+             grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+echo "Using release tag: $LATEST_TAG"
+
 # Run the Coral TPU installer:
-curl -sSL https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/main/Installer/coral_install.sh | bash
+curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/${LATEST_TAG}/Installer/coral_install.sh" | bash
+
 ```
 
 After running the installer, your Edge TPU will be set up and ready to use. Simply [export](https://github.com/frc3322/EagleEye-Object-Detection/wiki/exporting-converting-your-model) your YOLO file as an "edgetpu" and then run your application.
