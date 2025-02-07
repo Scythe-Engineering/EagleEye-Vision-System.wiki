@@ -6,12 +6,11 @@ This page provides the steps to install and set up the EagleEye Object Detection
 
 ## Initial Installation
 
-Once you have logged in with ssh, enter the commands one-by-one into your terminal:
+Once you have logged in with ssh, copy and paste the commands all at once into your terminal:
 
 ```bash
-sudo su
-# Now you are the admin user
-
+sudo bash <<'EOF'
+# Change to the root user's home directory
 cd ~
 
 # Fetch the latest release tag from GitHub
@@ -24,6 +23,7 @@ curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/$
 
 # If you are using a Google Coral TPU, run this installer:
 curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/${LATEST_TAG}/Installer/coral_install.sh" | bash
+EOF
 ```
 
 ---
@@ -34,22 +34,22 @@ You can use the following commands to interact with the EagleEye service:
 
 ```bash
 # Stop the service
-systemctl stop EagleEye.service
+sudo systemctl stop EagleEye.service
 
 # Restart the service
-systemctl restart EagleEye.service
+sudo systemctl restart EagleEye.service
 
 # Reload the service
-systemctl reload EagleEye.service
+sudo systemctl reload EagleEye.service
 
 # Enable the service to start at boot
-systemctl enable EagleEye.service
+sudo systemctl enable EagleEye.service
 
 # Disable the service from starting at boot
-systemctl disable EagleEye.service
+sudo systemctl disable EagleEye.service
 
 # Get the status log of the service
-systemctl status EagleEye.service
+sudo systemctl status EagleEye.service
 ```
 
 ---
@@ -59,6 +59,7 @@ systemctl status EagleEye.service
 It is recommended to use a Google Coral TPU for faster inference times. If you did not install the Coral TPU support earlier, run the following command:
 
 ```bash
+sudo bash <<'EOF'
 # Fetch the latest release tag from GitHub
 LATEST_TAG=$(curl -s https://api.github.com/repos/frc3322/EagleEye-Object-Detection/releases/latest | \
              grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
@@ -66,7 +67,7 @@ echo "Using release tag: $LATEST_TAG"
 
 # Run the Coral TPU installer:
 curl -sSL "https://raw.githubusercontent.com/frc3322/EagleEye-Object-Detection/${LATEST_TAG}/Installer/coral_install.sh" | bash
-
+EOF
 ```
 
 After running the installer, your Edge TPU will be set up and ready to use. Simply [export](https://github.com/frc3322/EagleEye-Object-Detection/wiki/exporting-converting-your-model) your YOLO file as an "edgetpu" and then run your application.
