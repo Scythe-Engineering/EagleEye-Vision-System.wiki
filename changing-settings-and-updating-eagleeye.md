@@ -41,28 +41,21 @@ git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
 
 ## Updating EagleEye  
 
-Updating EagleEye follows a similar process as changing settings.  
+Updating EagleEye now follows a streamlined process using the EagleEye-Updater tool.  
 
-### If You Don't Have the Repository  
-Clone the repository and check out the latest release:  
-```bash
-git clone https://github.com/frc3322/EagleEye-Object-Detection.git
-git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
-```
+### Download the Latest Release  
+1. Navigate to the [Releases](https://github.com/frc3322/EagleEye-Updater/releases) of https://github.com/frc3322/EagleEye-Updater.  
+2. Download the latest release archive.  
+3. Extract the contents of the downloaded archive to your desired directory.  
 
-### If You Already Have the Repository  
-Ensure you are on the latest release by checking out the most recent tag:  
-```bash
-git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
-```
+### Running the Updater  
+1. Run `main.exe` to start the updater.  
+   - If Windows Defender SmartScreen warns you, click "More info" and then "Run anyway."  
+2. Click **Download Update** when connected to regular Wi-Fi or a hotspot.  
+3. Connect to the robot Wi-Fi and click **Deploy Update**.  
 
-### Apply the Update  
-1. **Connect to the robot Wi-Fi.**  
-2. Run the updater script:  
-   ```bash
-   python3 UPDATER/updater.py
-   ```
-   If the script fails, specify the device hostname:  
-   ```bash
-   python3 UPDATER/updater.py -H <hostname>
-   ```  
+### Version Notes  
+- The **current version** listed in the tool is cached on your computer and may not reflect the actual version on the robot.  
+- Always click **Download Update** before deploying if the current version appears outdated.  
+
+This update process ensures your Eagle Eye software is always up to date with the latest improvements and fixes.
